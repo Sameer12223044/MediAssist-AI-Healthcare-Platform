@@ -1,38 +1,45 @@
-import Sidebar from "../components/Sidebar";
-import Navbar from "../components/Navbar";
-import Hero from "../components/Hero";
-import StatsSection from "../components/StatsSection";
-import DashboardFeatures from "../components/DashboardFeatures";
-import FloatingBackground from "../components/FloatingBackground";
+import { motion } from "framer-motion";
+import {
+  Welcome,
+  Stats,
+  FeatureGrid,
+  Activity,
+  Charts,
+} from "../components/dashboard";
+import QuickActions   from "../components/dashboard/QuickActions";
+import DashboardLayout from "../layouts/DashboardLayout";
+
+const fadeUp = (delay = 0) => ({
+  initial:    { opacity: 0, y: 18 },
+  animate:    { opacity: 1, y: 0  },
+  transition: { duration: 0.45, delay },
+});
 
 function Dashboard() {
   return (
-    <div className="min-h-screen bg-[#020817]">
+    <DashboardLayout>
+      <div className="space-y-6">
 
-      <FloatingBackground />
+        {/* Welcome Hero */}
+        <motion.div {...fadeUp(0)}><Welcome /></motion.div>
 
-      {/* Sidebar */}
-      <Sidebar />
+        {/* Stats row */}
+        <motion.div {...fadeUp(0.06)}><Stats /></motion.div>
 
-      {/* Main Area */}
-      <div className="ml-72">
+        {/* Feature Grid */}
+        <motion.div {...fadeUp(0.1)}><FeatureGrid /></motion.div>
 
-        <Navbar />
+        {/* Charts */}
+        <motion.div {...fadeUp(0.14)}><Charts /></motion.div>
 
-        {/* Content */}
-        <div className="pt-24 px-8 pb-8 space-y-8">
+        {/* Recent Activity — full width */}
+        <motion.div {...fadeUp(0.18)}><Activity /></motion.div>
 
-          <Hero />
-
-          <StatsSection />
-
-          <DashboardFeatures />
-
-        </div>
+        {/* Quick Actions — full width */}
+        <motion.div {...fadeUp(0.22)}><QuickActions /></motion.div>
 
       </div>
-
-    </div>
+    </DashboardLayout>
   );
 }
 

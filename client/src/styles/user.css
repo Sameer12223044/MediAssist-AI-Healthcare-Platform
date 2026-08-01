@@ -1,0 +1,479 @@
+/* ═══════════════════════════════════════════════════════════════════
+   MEDIASSIST AI — USER PANEL THEME SYSTEM
+   Scoped to [data-user-theme] — does NOT affect Admin Dashboard.
+   Provides full Dark / Light mode for every User Panel page.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Font smoothing ─────────────────────────────────────────────── */
+[data-user-theme] * {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── CSS transition for smooth theme switching (200ms) ───────────── */
+[data-user-theme] *,
+[data-user-theme] *::before,
+[data-user-theme] *::after {
+  transition:
+    background-color 0.22s ease,
+    border-color     0.22s ease,
+    color            0.22s ease,
+    box-shadow       0.22s ease;
+}
+
+/* Exclude elements where transitions cause problems */
+[data-user-theme] svg *,
+[data-user-theme] canvas,
+[data-user-theme] img,
+[data-user-theme] video {
+  transition: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   DARK THEME (default)
+   ═══════════════════════════════════════════════════════════════════ */
+
+[data-user-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* ── Root backgrounds ────────────────────────────────────────────── */
+[data-user-theme="dark"] body {
+  background: #020817;
+  color: #f8fafc;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────────── */
+[data-user-theme="dark"] .user-sidebar {
+  background: rgba(9,14,30,0.97) !important;
+  border-right-color: rgba(6,182,212,0.12) !important;
+}
+
+/* ── Navbar ──────────────────────────────────────────────────────── */
+[data-user-theme="dark"] .user-navbar {
+  background: rgba(2,8,23,0.90) !important;
+  border-bottom-color: rgba(6,182,212,0.10) !important;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────── */
+[data-user-theme="dark"] .user-card {
+  background: rgba(13,20,40,0.88);
+  border: 1px solid rgba(6,182,212,0.12);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+  border-radius: 16px;
+}
+
+[data-user-theme="dark"] .user-card:hover {
+  border-color: rgba(6,182,212,0.24);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+}
+
+/* ── Form inputs ─────────────────────────────────────────────────── */
+[data-user-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+[data-user-theme="dark"] textarea,
+[data-user-theme="dark"] select {
+  background: rgba(15,23,42,0.85) !important;
+  border-color: rgba(6,182,212,0.15) !important;
+  color: #f1f5f9 !important;
+  border-radius: 10px;
+}
+
+[data-user-theme="dark"] input::placeholder,
+[data-user-theme="dark"] textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1;
+}
+
+[data-user-theme="dark"] input:focus,
+[data-user-theme="dark"] textarea:focus,
+[data-user-theme="dark"] select:focus {
+  border-color: #06b6d4 !important;
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.15) !important;
+  outline: none !important;
+}
+
+[data-user-theme="dark"] select option {
+  background: #0d1428;
+  color: #f1f5f9;
+}
+
+/* ── Tables ──────────────────────────────────────────────────────── */
+[data-user-theme="dark"] table th {
+  background: rgba(255,255,255,0.04);
+  color: #e2e8f0 !important;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+[data-user-theme="dark"] table td {
+  color: #cbd5e1;
+}
+
+[data-user-theme="dark"] table tr:hover td {
+  background: rgba(255,255,255,0.03);
+}
+
+/* ── Typography ──────────────────────────────────────────────────── */
+[data-user-theme="dark"] h1,
+[data-user-theme="dark"] h2,
+[data-user-theme="dark"] h3,
+[data-user-theme="dark"] h4 {
+  color: #f8fafc;
+}
+
+[data-user-theme="dark"] h5,
+[data-user-theme="dark"] h6 {
+  color: #e2e8f0;
+}
+
+[data-user-theme="dark"] p {
+  color: #cbd5e1;
+}
+
+[data-user-theme="dark"] label {
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+[data-user-theme="dark"] small {
+  color: #94a3b8;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────── */
+[data-user-theme="dark"] ::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+[data-user-theme="dark"] ::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.02);
+}
+[data-user-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(100,116,139,0.35);
+  border-radius: 9999px;
+}
+[data-user-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(6,182,212,0.4);
+}
+
+/* ── Focus rings ─────────────────────────────────────────────────── */
+[data-user-theme="dark"] button:focus-visible,
+[data-user-theme="dark"] a:focus-visible {
+  outline: 2px solid #06b6d4;
+  outline-offset: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   LIGHT THEME
+   ═══════════════════════════════════════════════════════════════════ */
+
+[data-user-theme="light"] {
+  color-scheme: light;
+}
+
+/* ── Root backgrounds ────────────────────────────────────────────── */
+[data-user-theme="light"] body {
+  background: #f0f4f8;
+  color: #0f172a;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────────── */
+[data-user-theme="light"] .user-sidebar {
+  background: rgba(255,255,255,0.98) !important;
+  border-right-color: rgba(0,0,0,0.09) !important;
+  box-shadow: 4px 0 20px rgba(0,0,0,0.06) !important;
+}
+
+/* ── Navbar ──────────────────────────────────────────────────────── */
+[data-user-theme="light"] .user-navbar {
+  background: rgba(255,255,255,0.93) !important;
+  border-bottom-color: rgba(0,0,0,0.08) !important;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────── */
+[data-user-theme="light"] .user-card {
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.07);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  border-radius: 16px;
+}
+
+[data-user-theme="light"] .user-card:hover {
+  box-shadow: 0 6px 24px rgba(0,0,0,0.10);
+}
+
+/* ── Form inputs ─────────────────────────────────────────────────── */
+[data-user-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+[data-user-theme="light"] textarea,
+[data-user-theme="light"] select {
+  background: #ffffff !important;
+  border-color: rgba(0,0,0,0.12) !important;
+  color: #0f172a !important;
+  border-radius: 10px;
+}
+
+[data-user-theme="light"] input::placeholder,
+[data-user-theme="light"] textarea::placeholder {
+  color: #9ca3af !important;
+  opacity: 1;
+}
+
+[data-user-theme="light"] input:focus,
+[data-user-theme="light"] textarea:focus,
+[data-user-theme="light"] select:focus {
+  border-color: #06b6d4 !important;
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.12) !important;
+  outline: none !important;
+}
+
+/* ── Tables ──────────────────────────────────────────────────────── */
+[data-user-theme="light"] table th {
+  background: rgba(0,0,0,0.03);
+  color: #1e293b !important;
+  font-weight: 700;
+}
+
+[data-user-theme="light"] table td {
+  color: #374151;
+}
+
+[data-user-theme="light"] table tr:hover td {
+  background: rgba(6,182,212,0.03);
+}
+
+/* ── Typography ──────────────────────────────────────────────────── */
+[data-user-theme="light"] h1,
+[data-user-theme="light"] h2,
+[data-user-theme="light"] h3,
+[data-user-theme="light"] h4 {
+  color: #0f172a;
+}
+
+[data-user-theme="light"] h5,
+[data-user-theme="light"] h6 {
+  color: #1e293b;
+}
+
+[data-user-theme="light"] p {
+  color: #374151;
+}
+
+[data-user-theme="light"] label {
+  color: #374151;
+  font-weight: 500;
+}
+
+[data-user-theme="light"] small {
+  color: #6b7280;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────── */
+[data-user-theme="light"] ::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+[data-user-theme="light"] ::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.03);
+}
+[data-user-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.15);
+  border-radius: 9999px;
+}
+[data-user-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(6,182,212,0.5);
+}
+
+/* ── Focus rings ─────────────────────────────────────────────────── */
+[data-user-theme="light"] button:focus-visible,
+[data-user-theme="light"] a:focus-visible {
+  outline: 2px solid #0891b2;
+  outline-offset: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   LIGHT THEME — Specific Component Overrides
+   These target the existing dark hardcoded styles
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Sidebar specific overrides */
+[data-user-theme="light"] aside {
+  background: rgba(255,255,255,0.98) !important;
+  border-right-color: rgba(0,0,0,0.09) !important;
+  box-shadow: 4px 0 20px rgba(0,0,0,0.05) !important;
+}
+
+/* Nav items in sidebar */
+[data-user-theme="light"] aside nav a,
+[data-user-theme="light"] aside nav button {
+  color: #374151 !important;
+}
+
+[data-user-theme="light"] aside nav a:hover,
+[data-user-theme="light"] aside nav button:hover {
+  color: #0f172a !important;
+  background: rgba(6,182,212,0.07) !important;
+}
+
+/* Sidebar logo text */
+[data-user-theme="light"] aside h2 {
+  color: #0f172a !important;
+}
+
+[data-user-theme="light"] aside p.text-slate-400,
+[data-user-theme="light"] aside p.text-xs {
+  color: #6b7280 !important;
+}
+
+/* Sidebar user name */
+[data-user-theme="light"] aside .text-white {
+  color: #0f172a !important;
+}
+
+/* Navbar specific */
+[data-user-theme="light"] header {
+  background: rgba(255,255,255,0.93) !important;
+  border-bottom-color: rgba(0,0,0,0.08) !important;
+}
+
+/* Navbar greeting text */
+[data-user-theme="light"] header .text-slate-400 {
+  color: #6b7280 !important;
+}
+
+[data-user-theme="light"] header .text-slate-600 {
+  color: #9ca3af !important;
+}
+
+/* Navbar date text */
+[data-user-theme="light"] header p.text-slate-600 {
+  color: #9ca3af !important;
+}
+
+/* Search bar in navbar */
+[data-user-theme="light"] header input {
+  background: rgba(248,250,252,0.95) !important;
+  border-color: rgba(0,0,0,0.10) !important;
+  color: #0f172a !important;
+}
+
+[data-user-theme="light"] header input::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Notification / dropdown panel */
+[data-user-theme="light"] .rounded-2xl[style*="rgba(9,14,30"],
+[data-user-theme="light"] .rounded-2xl[style*="rgba(8,13,28"] {
+  background: #ffffff !important;
+  border-color: rgba(0,0,0,0.09) !important;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12) !important;
+}
+
+/* White text elements in light mode */
+[data-user-theme="light"] .text-white {
+  color: #0f172a !important;
+}
+
+/* Slate text in panels */
+[data-user-theme="light"] .text-slate-300 { color: #374151 !important; }
+[data-user-theme="light"] .text-slate-400 { color: #6b7280 !important; }
+[data-user-theme="light"] .text-slate-500 { color: #9ca3af !important; }
+
+/* Dark background panels in light mode */
+[data-user-theme="light"] [style*="background: \"rgba(9,14,30"],
+[data-user-theme="light"] [style*="background: \"rgba(15,23,42"],
+[data-user-theme="light"] [style*="background: \"rgba(2,8,23"],
+[data-user-theme="light"] [style*="background: \"rgba(13,20,40"] {
+  background: #ffffff !important;
+}
+
+/* Main content area */
+[data-user-theme="light"] main {
+  color: #0f172a;
+}
+
+/* Page-level background — override the fixed dark bg */
+[data-user-theme="light"] .min-h-screen {
+  background: #f0f4f8 !important;
+}
+
+/* Ambient gradient overlays */
+[data-user-theme="light"] .fixed.inset-0.pointer-events-none {
+  opacity: 0.3;
+}
+
+/* ── Active nav state — works for both themes ────────────────────── */
+[data-user-theme] .active-nav {
+  background: linear-gradient(135deg, rgba(6,182,212,0.2), rgba(59,130,246,0.14)) !important;
+  color: #22d3ee !important;
+  border-color: rgba(6,182,212,0.25) !important;
+}
+
+[data-user-theme="light"] .active-nav {
+  background: linear-gradient(135deg, rgba(6,182,212,0.12), rgba(59,130,246,0.08)) !important;
+  color: #0891b2 !important;
+  border-color: rgba(6,182,212,0.2) !important;
+}
+
+/* ── Theme toggle button ─────────────────────────────────────────── */
+.user-theme-toggle {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+}
+
+[data-user-theme="dark"] .user-theme-toggle {
+  background: rgba(255,255,255,0.06);
+  color: #94a3b8;
+}
+
+[data-user-theme="dark"] .user-theme-toggle:hover {
+  background: rgba(255,255,255,0.1);
+  color: #f8fafc;
+}
+
+[data-user-theme="light"] .user-theme-toggle {
+  background: rgba(0,0,0,0.06);
+  color: #6b7280;
+}
+
+[data-user-theme="light"] .user-theme-toggle:hover {
+  background: rgba(0,0,0,0.1);
+  color: #0f172a;
+}
+
+/* ── Dashboard card backgrounds ────────────────────────────────── */
+[data-user-theme="light"] .rounded-2xl,
+[data-user-theme="light"] .rounded-xl {
+  background: #ffffff;
+  border-color: rgba(0,0,0,0.07);
+}
+
+/* Keep gradient cards untouched */
+[data-user-theme="light"] [style*="linear-gradient"] {
+  background: unset;
+  background: var(--gradient, revert) !important;
+}
+
+/* ── Modal overlay ───────────────────────────────────────────────── */
+[data-user-theme="light"] .fixed.inset-0[style*="rgba(0,0,0"] {
+  background: rgba(0,0,0,0.5) !important;
+}
+
+/* ── Dropdown panels ─────────────────────────────────────────────── */
+[data-user-theme="light"] .absolute.rounded-2xl {
+  background: #ffffff !important;
+  border-color: rgba(0,0,0,0.09) !important;
+}
+
+/* ── Charts in light mode — brighten slightly ────────────────────── */
+[data-user-theme="light"] canvas {
+  filter: brightness(0.95) contrast(1.05);
+}

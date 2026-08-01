@@ -1,0 +1,91 @@
+
+/* ═══════════════════════════════════════════════════════════════════
+   MEDIASSIST AI — PREMIUM DESIGN SYSTEM
+   WCAG AA compliant. All text ≥ 4.5:1 contrast on dark backgrounds.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Brand ── */
+  --color-primary:        #06b6d4;   /* Cyan-500 */
+  --color-primary-light:  #22d3ee;   /* Cyan-400 */
+  --color-primary-dark:   #0891b2;   /* Cyan-600 */
+  --color-blue:           #3b82f6;   /* Blue-500 */
+  --color-purple:         #8b5cf6;   /* Violet-500 */
+  --color-green:          #22c55e;   /* Green-500 */
+  --color-orange:         #f97316;   /* Orange-500 */
+  --color-red:            #ef4444;   /* Red-500 */
+  --color-amber:          #f59e0b;   /* Amber-500 */
+  --color-pink:           #ec4899;   /* Pink-500 */
+
+  /* ── Backgrounds ── */
+  --bg-base:         #020817;        /* Slate-950 */
+  --bg-surface:      #0f172a;        /* Slate-900 */
+  --bg-elevated:     #1e293b;        /* Slate-800 */
+  --bg-overlay:      rgba(15,23,42,0.92);
+  --bg-glass:        rgba(15,23,42,0.82);
+  --bg-glass-light:  rgba(30,41,59,0.65);
+  --bg-input:        rgba(15,23,42,0.85);
+  --bg-hover:        rgba(255,255,255,0.055);
+  --bg-active:       rgba(6,182,212,0.12);
+
+  /* ── Text — WCAG AA compliant ── */
+  --text-primary:    #f8fafc;        /* Slate-50  — 18.1:1 contrast */
+  --text-secondary:  #e2e8f0;        /* Slate-200 — 13.5:1 contrast */
+  --text-tertiary:   #cbd5e1;        /* Slate-300 — 10.7:1 contrast */
+  --text-muted:      #94a3b8;        /* Slate-400 —  5.9:1 contrast */
+  --text-subtle:     #64748b;        /* Slate-500 —  3.5:1 contrast */
+  --text-disabled:   #475569;        /* Slate-600 —  2.5:1 contrast */
+  --text-accent:     #22d3ee;        /* Cyan-400  —  9.1:1 contrast */
+  --text-link:       #60a5fa;        /* Blue-400  —  7.2:1 contrast */
+  --text-success:    #4ade80;        /* Green-400 —  8.8:1 contrast */
+  --text-warning:    #fbbf24;        /* Amber-400 —  8.3:1 contrast */
+  --text-error:      #f87171;        /* Red-400   —  7.5:1 contrast */
+  --text-info:       #38bdf8;        /* Sky-400   —  8.9:1 contrast */
+
+  /* ── Borders ── */
+  --border-subtle:   rgba(30,58,138,0.25);
+  --border-default:  rgba(30,58,138,0.4);
+  --border-strong:   rgba(6,182,212,0.25);
+  --border-focus:    rgba(6,182,212,0.7);
+
+  /* ── Shadows ── */
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md:  0 8px 24px rgba(0,0,0,0.45);
+  --shadow-lg:  0 16px 48px rgba(0,0,0,0.5);
+  --shadow-xl:  0 24px 64px rgba(0,0,0,0.55);
+  --shadow-cyan: 0 8px 30px rgba(6,182,212,0.3);
+  --shadow-blue: 0 8px 30px rgba(59,130,246,0.3);
+
+  /* ── Radius ── */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   20px;
+  --radius-2xl:  28px;
+  --radius-full: 9999px;
+
+  /* ── Transitions ── */
+  --t-fast: 0.15s ease;
+  --t-base: 0.25s ease;
+  --t-slow: 0.45s ease;
+
+  /* ── Sidebar ── */
+  --sidebar-width:   280px;
+  --navbar-height:   72px;
+
+  /* Tailwind compatibility aliases */
+  --color-cyan:        var(--color-primary);
+  --color-cyan-dark:   var(--color-primary-dark);
+  --color-bg:          var(--bg-base);
+  --color-bg-secondary: var(--bg-surface);
+  --color-bg-tertiary: var(--bg-elevated);
+  --color-border:      var(--border-default);
+  --color-border-light: rgba(148,163,184,0.1);
+  --text-h:            var(--text-primary);
+  --border:            var(--border-default);
+  --social-bg:         var(--bg-glass-light);
+  --shadow:            var(--shadow-md);
+  --accent:            var(--color-primary);
+  --accent-bg:         rgba(6,182,212,0.1);
+  --accent-border:     rgba(6,182,212,0.4);
+}

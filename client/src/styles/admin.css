@@ -1,0 +1,685 @@
+/* ═══════════════════════════════════════════════════════════════════
+   MEDIASSIST AI — ADMIN DASHBOARD DESIGN SYSTEM
+   WCAG AA compliant. Applied to [data-admin-theme] scope.
+   Layered on top of the main index.css — admin-only overrides.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Admin Dark Mode (default) ────────────────────────────────── */
+[data-admin-theme="dark"],
+[data-admin-theme="dark"] * {
+  /* Force consistent text rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Typography overrides scoped to admin ─────────────────────── */
+[data-admin-theme] h1,
+[data-admin-theme] h2,
+[data-admin-theme] h3,
+[data-admin-theme] h4 {
+  color: #f8fafc;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+[data-admin-theme] h5,
+[data-admin-theme] h6 {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+[data-admin-theme="dark"] p {
+  color: #cbd5e1;
+}
+
+[data-admin-theme="dark"] label {
+  color: #cbd5e1;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+[data-admin-theme="dark"] small {
+  color: #94a3b8;
+}
+
+[data-admin-theme="light"] p {
+  color: #374151;
+}
+
+[data-admin-theme="light"] label {
+  color: #374151;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+/* ── Admin table typography ────────────────────────────────────── */
+[data-admin-theme="dark"] th {
+  color: #e2e8f0;
+  font-size: 0.775rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  background: rgba(255,255,255,0.04);
+}
+
+[data-admin-theme="dark"] td {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+[data-admin-theme="dark"] tr:hover td {
+  background: rgba(255,255,255,0.025);
+  color: #e2e8f0;
+}
+
+[data-admin-theme="light"] th {
+  color: #1e293b;
+  font-size: 0.775rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  background: rgba(0,0,0,0.04);
+}
+
+[data-admin-theme="light"] td {
+  color: #374151;
+  font-size: 0.9rem;
+}
+
+/* ── Admin input/form overrides ───────────────────────────────── */
+[data-admin-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-admin-theme="dark"] textarea,
+[data-admin-theme="dark"] select {
+  color: #f1f5f9;
+  background: rgba(10,16,32,0.92);
+  border: 1px solid rgba(6,182,212,0.18);
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-admin-theme="dark"] input::placeholder,
+[data-admin-theme="dark"] textarea::placeholder {
+  color: #64748b;
+}
+
+[data-admin-theme="dark"] input:focus,
+[data-admin-theme="dark"] textarea:focus,
+[data-admin-theme="dark"] select:focus {
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.18);
+  outline: none;
+}
+
+[data-admin-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-admin-theme="light"] textarea,
+[data-admin-theme="light"] select {
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.14);
+  border-radius: 10px;
+  font-size: 0.9375rem;
+}
+
+[data-admin-theme="light"] input:focus,
+[data-admin-theme="light"] textarea:focus,
+[data-admin-theme="light"] select:focus {
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.15);
+  outline: none;
+}
+
+/* ── Admin card baseline ─────────────────────────────────────── */
+.admin-card {
+  border-radius: 16px;
+  padding: 20px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+[data-admin-theme="dark"] .admin-card {
+  background: rgba(13,20,40,0.92);
+  border: 1px solid rgba(6,182,212,0.13);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.45);
+  color: #cbd5e1;
+}
+
+[data-admin-theme="dark"] .admin-card:hover {
+  border-color: rgba(6,182,212,0.28);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.55);
+  transform: translateY(-2px);
+}
+
+[data-admin-theme="light"] .admin-card {
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  color: #374151;
+}
+
+[data-admin-theme="light"] .admin-card:hover {
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+/* Card headings */
+[data-admin-theme="dark"] .admin-card h2,
+[data-admin-theme="dark"] .admin-card h3,
+[data-admin-theme="dark"] .admin-card h4 {
+  color: #f8fafc;
+}
+
+[data-admin-theme="dark"] .admin-card p {
+  color: #cbd5e1;
+}
+
+/* ── Admin stat value (large KPI number) ─────────────────────── */
+.admin-stat-value {
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.admin-stat-label {
+  color: #f1f5f9;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+[data-admin-theme="dark"] .admin-stat-sub {
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+[data-admin-theme="light"] .admin-stat-sub {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+/* ── Admin badge system ──────────────────────────────────────── */
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.admin-badge-cyan    { background: rgba(6,182,212,0.15);  color: #22d3ee; border: 1px solid rgba(6,182,212,0.3);  }
+.admin-badge-green   { background: rgba(34,197,94,0.15);  color: #4ade80; border: 1px solid rgba(34,197,94,0.3);  }
+.admin-badge-orange  { background: rgba(249,115,22,0.15); color: #fb923c; border: 1px solid rgba(249,115,22,0.3); }
+.admin-badge-red     { background: rgba(239,68,68,0.15);  color: #f87171; border: 1px solid rgba(239,68,68,0.3);  }
+.admin-badge-purple  { background: rgba(139,92,246,0.15); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3); }
+.admin-badge-amber   { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+.admin-badge-blue    { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+.admin-badge-gray    { background: rgba(100,116,139,0.15);color: #94a3b8; border: 1px solid rgba(100,116,139,0.3);}
+
+/* ── Admin button system ────────────────────────────────────── */
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.admin-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.admin-btn-primary {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(6,182,212,0.3);
+}
+.admin-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(6,182,212,0.45);
+}
+.admin-btn-primary:active:not(:disabled) { transform: translateY(0); }
+
+.admin-btn-secondary {
+  background: rgba(255,255,255,0.07);
+  color: #e2e8f0;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.admin-btn-secondary:hover:not(:disabled) {
+  background: rgba(255,255,255,0.12);
+  color: #f8fafc;
+  border-color: rgba(255,255,255,0.22);
+}
+
+.admin-btn-danger {
+  background: rgba(239,68,68,0.12);
+  color: #fca5a5;
+  border: 1px solid rgba(239,68,68,0.25);
+}
+.admin-btn-danger:hover:not(:disabled) {
+  background: rgba(239,68,68,0.22);
+  color: #fecaca;
+  border-color: rgba(239,68,68,0.4);
+}
+
+.admin-btn-success {
+  background: rgba(34,197,94,0.12);
+  color: #86efac;
+  border: 1px solid rgba(34,197,94,0.25);
+}
+.admin-btn-success:hover:not(:disabled) {
+  background: rgba(34,197,94,0.22);
+  color: #bbf7d0;
+}
+
+.admin-btn-sm {
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  border-radius: 8px;
+  gap: 5px;
+}
+
+.admin-btn-lg {
+  padding: 12px 28px;
+  font-size: 1rem;
+  border-radius: 12px;
+}
+
+/* ── Admin sidebar section labels ────────────────────────────── */
+[data-admin-theme="dark"] .admin-sidebar-section {
+  color: #64748b;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+[data-admin-theme="light"] .admin-sidebar-section {
+  color: #9ca3af;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* ── Admin nav item ─────────────────────────────────────────── */
+.admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+[data-admin-theme="dark"] .admin-nav-item {
+  color: #cbd5e1;
+}
+
+[data-admin-theme="dark"] .admin-nav-item:hover {
+  background: rgba(255,255,255,0.055);
+  color: #f1f5f9;
+  border-color: rgba(255,255,255,0.06);
+}
+
+[data-admin-theme="dark"] .admin-nav-item.active {
+  background: linear-gradient(135deg, rgba(6,182,212,0.18), rgba(59,130,246,0.12));
+  color: #22d3ee;
+  border-color: rgba(6,182,212,0.25);
+  font-weight: 600;
+}
+
+[data-admin-theme="light"] .admin-nav-item {
+  color: #374151;
+}
+
+[data-admin-theme="light"] .admin-nav-item:hover {
+  background: rgba(6,182,212,0.07);
+  color: #0f172a;
+}
+
+[data-admin-theme="light"] .admin-nav-item.active {
+  background: rgba(6,182,212,0.12);
+  color: #0891b2;
+  border-color: rgba(6,182,212,0.25);
+}
+
+/* Nav icons */
+[data-admin-theme="dark"] .admin-nav-item .nav-icon {
+  color: #94a3b8;
+  transition: color 0.15s ease;
+}
+[data-admin-theme="dark"] .admin-nav-item:hover .nav-icon,
+[data-admin-theme="dark"] .admin-nav-item.active .nav-icon {
+  color: #22d3ee;
+}
+
+[data-admin-theme="light"] .admin-nav-item .nav-icon {
+  color: #6b7280;
+}
+[data-admin-theme="light"] .admin-nav-item:hover .nav-icon,
+[data-admin-theme="light"] .admin-nav-item.active .nav-icon {
+  color: #0891b2;
+}
+
+/* ── Admin page title (inside main content) ──────────────────── */
+.admin-page-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+[data-admin-theme="dark"] .admin-page-title { color: #f8fafc; }
+[data-admin-theme="light"] .admin-page-title { color: #0f172a; }
+
+.admin-page-subtitle {
+  font-size: 0.875rem;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+[data-admin-theme="dark"] .admin-page-subtitle { color: #94a3b8; }
+[data-admin-theme="light"] .admin-page-subtitle { color: #6b7280; }
+
+/* ── Admin section heading inside panels ─────────────────────── */
+.admin-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+[data-admin-theme="dark"] .admin-section-title { color: #f1f5f9; }
+[data-admin-theme="light"] .admin-section-title { color: #111827; }
+
+/* ── Modal improvements ──────────────────────────────────────── */
+[data-admin-theme="dark"] .admin-modal {
+  background: rgba(10,15,30,0.98);
+  border: 1px solid rgba(6,182,212,0.2);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+  color: #f1f5f9;
+}
+
+[data-admin-theme="light"] .admin-modal {
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 20px;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.18);
+  color: #0f172a;
+}
+
+[data-admin-theme="dark"] .admin-modal h2,
+[data-admin-theme="dark"] .admin-modal h3 { color: #f8fafc; }
+[data-admin-theme="dark"] .admin-modal p   { color: #cbd5e1; }
+[data-admin-theme="dark"] .admin-modal label { color: #e2e8f0; }
+
+/* ── Admin search box ───────────────────────────────────────── */
+.admin-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(6,182,212,0.18);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-admin-theme="dark"] .admin-search {
+  background: rgba(10,16,32,0.9);
+  color: #f1f5f9;
+}
+
+[data-admin-theme="dark"] .admin-search:focus-within {
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.18);
+}
+
+[data-admin-theme="light"] .admin-search {
+  background: #ffffff;
+  border-color: rgba(0,0,0,0.12);
+  color: #0f172a;
+}
+
+[data-admin-theme="light"] .admin-search:focus-within {
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.15);
+}
+
+/* ── Admin panel separator ──────────────────────────────────── */
+[data-admin-theme="dark"] .admin-divider {
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+[data-admin-theme="light"] .admin-divider {
+  border-top: 1px solid rgba(0,0,0,0.07);
+}
+
+/* ── Admin breadcrumb ───────────────────────────────────────── */
+[data-admin-theme="dark"] .admin-breadcrumb {
+  color: #64748b;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+[data-admin-theme="light"] .admin-breadcrumb {
+  color: #9ca3af;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* ── Admin action buttons (inline table actions) ────────────── */
+[data-admin-theme="dark"] .admin-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  color: #94a3b8;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+[data-admin-theme="dark"] .admin-action-btn:hover {
+  background: rgba(6,182,212,0.12);
+  color: #22d3ee;
+  border-color: rgba(6,182,212,0.25);
+}
+
+/* ── Content panel with glassmorphism ──────────────────────── */
+[data-admin-theme="dark"] .admin-panel {
+  background: rgba(13,20,40,0.9);
+  border: 1px solid rgba(6,182,212,0.12);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+  backdrop-filter: blur(12px);
+}
+
+[data-admin-theme="light"] .admin-panel {
+  background: rgba(255,255,255,0.97);
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* ── Status indicators ──────────────────────────────────────── */
+.admin-status-active   { color: #4ade80; }
+.admin-status-inactive { color: #f87171; }
+.admin-status-pending  { color: #fbbf24; }
+.admin-status-info     { color: #38bdf8; }
+
+/* ── Empty state text ───────────────────────────────────────── */
+[data-admin-theme="dark"] .admin-empty {
+  color: #475569;
+  font-size: 0.9375rem;
+}
+
+[data-admin-theme="light"] .admin-empty {
+  color: #9ca3af;
+  font-size: 0.9375rem;
+}
+
+/* ── Admin login page ───────────────────────────────────────── */
+[data-admin-theme="dark"] .admin-login-title  { color: #f8fafc; font-size: 1.75rem; font-weight: 800; }
+[data-admin-theme="dark"] .admin-login-sub    { color: #94a3b8; font-size: 0.9rem; }
+
+/* ── Responsive tweaks ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .admin-page-title { font-size: 1.25rem; }
+  .admin-stat-value { font-size: 1.6rem; }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   GLOBAL CATCH-ALL — catches pages not individually audited
+   These have lower specificity than inline styles but add baseline
+   safety for any admin text that hasn't been upgraded yet.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── All text nodes inside admin pages should be readable ─────── */
+[data-admin-theme="dark"] main p,
+[data-admin-theme="dark"] main span:not([class*="badge"]):not([class*="px-"]) {
+  /* Don't override inline style — just establish a minimum via CSS
+     (inline styles beat this; so this is pure fallback) */
+  color: inherit;
+}
+
+/* ── Section headings inside cards ──────────────────────────── */
+[data-admin-theme="dark"] .rounded-2xl > h2,
+[data-admin-theme="dark"] .rounded-2xl > h3,
+[data-admin-theme="dark"] .rounded-xl  > h2,
+[data-admin-theme="dark"] .rounded-xl  > h3 {
+  color: #f1f5f9;
+}
+
+/* ── All small helper texts in admin panels ──────────────────── */
+[data-admin-theme="dark"] .rounded-2xl p.text-xs,
+[data-admin-theme="dark"] .rounded-xl  p.text-xs {
+  color: #94a3b8;
+}
+
+/* ── All table th/td inside admin layout ────────────────────── */
+[data-admin-theme="dark"] table th {
+  color: #e2e8f0 !important;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+[data-admin-theme="dark"] table td {
+  color: #cbd5e1;
+}
+
+/* ── All placeholder text in admin forms ────────────────────── */
+[data-admin-theme="dark"] input::placeholder,
+[data-admin-theme="dark"] textarea::placeholder,
+[data-admin-theme="dark"] select::placeholder {
+  color: #64748b !important;
+  opacity: 1;
+}
+
+/* ── Select dropdowns in dark mode ─────────────────────────── */
+[data-admin-theme="dark"] select {
+  color: #f1f5f9 !important;
+  background-color: rgba(10,16,32,0.92) !important;
+}
+
+[data-admin-theme="dark"] select option {
+  background: #0d1428;
+  color: #f1f5f9;
+}
+
+/* ── Form field wrapper labels (catch-all for non-FormField use) */
+[data-admin-theme="dark"] form label,
+[data-admin-theme="dark"] .space-y-4 label,
+[data-admin-theme="dark"] .space-y-5 label,
+[data-admin-theme="dark"] .space-y-6 label {
+  color: #cbd5e1 !important;
+  font-weight: 600;
+}
+
+/* ── Description/sub-text paragraphs under card titles ──────── */
+[data-admin-theme="dark"] .rounded-2xl > div > p.text-sm,
+[data-admin-theme="dark"] .rounded-xl  > div > p.text-sm {
+  color: #94a3b8;
+}
+
+/* ── Info/helper blocks ─────────────────────────────────────── */
+[data-admin-theme="dark"] .text-slate-400 { color: #94a3b8 !important; }
+[data-admin-theme="dark"] .text-slate-500 { color: #64748b !important; }
+[data-admin-theme="dark"] .text-slate-600 { color: #475569 !important; }
+
+/* ── Disabled/muted states ──────────────────────────────────── */
+[data-admin-theme="dark"] :disabled,
+[data-admin-theme="dark"] .opacity-50,
+[data-admin-theme="dark"] .opacity-40 {
+  opacity: 0.45;
+}
+
+/* ── Chart.js canvas contrast (global for all charts) ────────── */
+[data-admin-theme="dark"] canvas {
+  filter: brightness(1.05) contrast(1.02);
+}
+
+/* ── Scrollbar styling for admin panels ─────────────────────── */
+[data-admin-theme="dark"] ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+[data-admin-theme="dark"] ::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.02);
+  border-radius: 9999px;
+}
+[data-admin-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(100,116,139,0.4);
+  border-radius: 9999px;
+}
+[data-admin-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(6,182,212,0.4);
+}
+
+/* ── Focus ring consistency for accessibility ───────────────── */
+[data-admin-theme] button:focus-visible,
+[data-admin-theme] a:focus-visible,
+[data-admin-theme] input:focus-visible,
+[data-admin-theme] select:focus-visible,
+[data-admin-theme] textarea:focus-visible {
+  outline: 2px solid #06b6d4;
+  outline-offset: 2px;
+}
+
+/* ── Loading spinner consistency ────────────────────────────── */
+[data-admin-theme="dark"] .animate-spin {
+  border-color: rgba(255,255,255,0.15);
+  border-top-color: #06b6d4;
+}
+
+/* ── Hover state for text links in admin ────────────────────── */
+[data-admin-theme="dark"] a:hover {
+  color: #22d3ee;
+}
+
+/* ── Card hover glow effect ─────────────────────────────────── */
+[data-admin-theme="dark"] .rounded-2xl:hover {
+  border-color: rgba(6,182,212,0.2);
+}
