@@ -6,6 +6,7 @@ import PageBackground from "./components/PageBackground";
 import Home           from "./pages/Home";
 import Login          from "./pages/Login";
 import Register       from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
 import Dashboard      from "./pages/Dashboard";
 import Profile        from "./pages/Profile";
 import SymptomChecker from "./pages/SymptomChecker";
@@ -51,9 +52,10 @@ function App() {
 
       <Routes>
       {/* ── Public user routes ─────────────────────────────── */}
-      <Route path="/"         element={<Home />} />
-      <Route path="/login"    element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/"                element={<Home />} />
+      <Route path="/login"           element={<Login />} />
+      <Route path="/register"        element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
 
       {/* ── Protected user routes ──────────────────────────── */}
       <Route path="/dashboard"       element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />

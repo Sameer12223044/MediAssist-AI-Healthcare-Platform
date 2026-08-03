@@ -25,6 +25,7 @@ import {
 import { HiSparkles } from "react-icons/hi2";
 import { MdHealthAndSafety } from "react-icons/md";
 import { useAuth } from "../context/AuthContext";
+import { validateEmail, getPasswordStrength, validatePasswordStrength } from "../utils/emailValidation";
 import toast from "react-hot-toast";
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -168,12 +169,10 @@ function ParallaxBg({ loaded }) {
   );
 }
 
-/* ── Password strength ─────────────────────────────────────────── */
+/* ── Password strength (now using real 5-level validator) ─────── */
 function getStrength(pw) {
   if (!pw) return { level: 0, label: "", color: "" };
-  if (pw.length < 6)  return { level: 1, label: "Weak",   color: "#ef4444" };
-  if (pw.length < 10) return { level: 2, label: "Good",   color: "#f97316" };
-  return                     { level: 3, label: "Strong", color: "#22c55e" };
+  return getPasswordStrength(pw);
 }
 
 /* ── Animation variants ─────────────────────────────────────────── */
@@ -187,7 +186,7 @@ function Register() {
   injectRegStyles();
 
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { register: doRegister } = useAuth();
   const pageRef  = useRef(null);
 
   const [bgLoaded,    setBgLoaded]    = useState(false);
@@ -198,8 +197,26 @@ function Register() {
   const [loading,     setLoading]     = useState(false);
   const [errors,      setErrors]      = useState({});
   const [agreed,      setAgreed]      = useState(false);
-
+  const [emailSuggestion, setEmailSuggestion] = useState("");
   const pwStrength = getStrength(form.password);
+  const pwIssues   = validatePasswordStrength(form.password);
+
+  /* ── Backend health check (runs on mount + every 10s) ─────────── */
+  const [serverOnline, setServerOnline] = useState(null); // null = checking
+  useEffect(() => {
+    let timer;
+    const check = async () => {
+      try {
+        const res = await fetch("/api/", { signal: AbortSignal.timeout(3000) });
+        setServerOnline(res.ok || res.status < 500);
+      } catch {
+        setServerOnline(false);
+      }
+    };
+    check();
+    timer = setInterval(check, 10000); // re-check every 10s
+    return () => clearInterval(timer);
+  }, []);
 
   /* Preload background image */
   useEffect(() => {
@@ -227,14 +244,27 @@ function Register() {
   /* Form helpers */
   const validate = () => {
     const e = {};
-    if (!form.name.trim())  e.name    = "Full name is required";
-    if (!form.email)        e.email   = "Email is required";
-    else if (!/\S+@\S+\.\S+/.test(form.email)) e.email = "Invalid email address";
-    if (!form.password)     e.password = "Password is required";
-    else if (form.password.length < 6)         e.password = "At least 6 characters";
-    if (!form.confirm)      e.confirm  = "Please confirm your password";
-    else if (form.confirm !== form.password)   e.confirm  = "Passwords do not match";
-    if (!agreed)            e.agreed   = "You must accept the terms";
+    if (!form.name.trim())  e.name = "Full name is required.";
+
+    // Email: format + disposable domain
+    if (!form.email) {
+      e.email = "Email is required.";
+    } else {
+      const emailCheck = validateEmail(form.email);
+      if (!emailCheck.valid) e.email = emailCheck.error;
+    }
+
+    // Password: full strength check
+    const pwIssueList = validatePasswordStrength(form.password);
+    if (!form.password) {
+      e.password = "Password is required.";
+    } else if (pwIssueList.length > 0) {
+      e.password = `Must include: ${pwIssueList.slice(0, 2).join(", ")}${pwIssueList.length > 2 ? " and more" : ""}.`;
+    }
+
+    if (!form.confirm)                         e.confirm = "Please confirm your password.";
+    else if (form.confirm !== form.password)   e.confirm = "Passwords do not match.";
+    if (!agreed)                               e.agreed  = "You must accept the terms.";
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -242,22 +272,33 @@ function Register() {
   const handleChange = (e) => {
     setForm(p => ({ ...p, [e.target.name]: e.target.value }));
     if (errors[e.target.name]) setErrors(p => ({ ...p, [e.target.name]: "" }));
+    // Live email suggestion
+    if (e.target.name === "email") {
+      const check = validateEmail(e.target.value);
+      setEmailSuggestion(check.suggestion || "");
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
     setLoading(true);
-    try {
-      await new Promise(r => setTimeout(r, 1400));
-      login({ id: "2", name: form.name, email: form.email, avatar: null }, "demo-token-register");
-      toast.success("Account created! Welcome to MediAssist AI 🎉");
-      navigate("/dashboard");
-    } catch {
-      toast.error("Registration failed. Please try again.");
-    } finally {
-      setLoading(false);
+
+    const result = await doRegister({
+      name:     form.name,
+      email:    form.email,
+      password: form.password,
+    });
+    setLoading(false);
+
+    if (!result.success) {
+      toast.error(result.error || "Registration failed. Please try again.");
+      return;
     }
+
+    // ✅ Account created — show success and redirect to login
+    toast.success("Account created successfully. Please log in.", { duration: 5000, icon: "✅" });
+    navigate("/login", { replace: true });
   };
 
   /* Input style helpers */
@@ -504,6 +545,7 @@ function Register() {
           <p className="text-sm" style={{ color: "#64748b" }}>Start your health journey in seconds</p>
         </motion.div>
 
+        {/* ── Registration Form */}
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
 
           {/* Full Name */}
@@ -534,6 +576,17 @@ function Register() {
                 onFocus={onFocus} onBlur={e => onBlur(e, !!errors.email)} />
             </div>
             {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email}</p>}
+            {!errors.email && emailSuggestion && (
+              <p className="text-yellow-400 text-xs mt-1">
+                {emailSuggestion}{" "}
+                <button type="button" className="underline hover:no-underline"
+                  onClick={() => {
+                    const suggested = form.email.replace(/@.+/, "@" + emailSuggestion.replace("Did you mean @", ""));
+                    setForm(p => ({ ...p, email: suggested }));
+                    setEmailSuggestion("");
+                  }}>Use it</button>
+              </p>
+            )}
           </motion.div>
 
           {/* Password */}
@@ -555,7 +608,7 @@ function Register() {
             {form.password && (
               <div className="mt-2">
                 <div className="flex gap-1 mb-1">
-                  {[1,2,3].map(s => (
+                  {[1,2,3,4,5].map(s => (
                     <div key={s} className="flex-1 h-1 rounded-full transition-all duration-300"
                       style={{ background: s <= pwStrength.level ? pwStrength.color : "rgba(255,255,255,0.08)" }} />
                   ))}
@@ -609,20 +662,51 @@ function Register() {
           </motion.div>
           {errors.agreed && <p className="text-red-400 text-xs -mt-2">{errors.agreed}</p>}
 
+          {/* ── Backend status indicator ─────────────────────────── */}
+          {serverOnline === false && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
+              className="flex items-start gap-2 p-3 rounded-xl"
+              style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.35)" }}
+            >
+              <span style={{ fontSize: 16 }}>🔴</span>
+              <div>
+                <p className="text-red-400 text-xs font-bold">Backend server is offline</p>
+                <p className="text-slate-500 text-xs mt-0.5">
+                  Open a terminal and run:<br />
+                  <code style={{ color: "#f97316", fontFamily: "monospace" }}>cd server &amp;&amp; npm run dev</code>
+                </p>
+              </div>
+            </motion.div>
+          )}
+
+          {serverOnline === null && (
+            <p className="text-center text-xs" style={{ color: "#475569" }}>
+              <span className="inline-block w-2 h-2 rounded-full bg-yellow-400 animate-pulse mr-1.5" />
+              Connecting to server…
+            </p>
+          )}
+
           {/* Submit button */}
           <motion.button
-            type="submit" disabled={loading}
-            whileHover={!loading ? { scale: 1.02 } : {}}
-            whileTap={!loading ? { scale: 0.98 } : {}}
+            type="submit" disabled={loading || serverOnline === false}
+            whileHover={!loading && serverOnline !== false ? { scale: 1.02 } : {}}
+            whileTap={!loading && serverOnline !== false ? { scale: 0.98 } : {}}
             initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.58 }}
-            className="w-full py-3.5 rounded-xl font-bold text-white text-sm flex items-center justify-center gap-2 mt-2 disabled:opacity-70"
+            className="w-full py-3.5 rounded-xl font-bold text-white text-sm flex items-center justify-center gap-2 mt-2 disabled:opacity-60 disabled:cursor-not-allowed"
             style={{
-              background: loading ? "rgba(139,92,246,0.5)" : "linear-gradient(135deg, #8b5cf6, #06b6d4)",
-              boxShadow: loading ? "none" : "0 8px 32px rgba(139,92,246,0.45), 0 0 60px rgba(139,92,246,0.12)",
+              background: (loading || serverOnline === false)
+                ? "rgba(139,92,246,0.4)"
+                : "linear-gradient(135deg, #8b5cf6, #06b6d4)",
+              boxShadow: (loading || serverOnline === false)
+                ? "none"
+                : "0 8px 32px rgba(139,92,246,0.45), 0 0 60px rgba(139,92,246,0.12)",
             }}
           >
             {loading ? (
               <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Creating Account…</>
+            ) : serverOnline === false ? (
+              <>🔴 Server Offline — Cannot Register</>
             ) : (
               <><FaRobot /> Create Free Account</>
             )}

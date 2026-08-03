@@ -1,4 +1,16 @@
 {
+  "name": "mediassist-ai",
+  "version": "1.0.0",
+  "description": "MediAssist AI — Full-stack health platform",
+  "scripts": {
+    "dev": "concurrently --names \"SERVER,CLIENT\" --prefix-colors \"cyan,magenta\" \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  },
   "dependencies": {
     "axios": "^1.18.1",
     "framer-motion": "^12.42.2",

@@ -16,35 +16,40 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import { useSidebar } from "../../context/SidebarContext";
 import { useUserThemeStyles } from "../../context/UserThemeContext";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "../../context/LanguageContext";
 import toast from "react-hot-toast";
-
-const menuItems = [
-  { title: "Dashboard", icon: <FaHome />, path: "/dashboard" },
-  { title: "AI Symptom Checker", icon: <FaRobot />, path: "/symptom-checker" },
-  { title: "Medicine Reminder", icon: <FaPills />, path: "/medicine" },
-  { title: "Health Reports", icon: <FaChartLine />, path: "/reports" },
-  { title: "Nearby Hospitals", icon: <FaHospital />, path: "/hospitals" },
-  { title: "Appointments", icon: <FaCalendarAlt />, path: "/appointments" },
-];
-
-const bottomItems = [
-  { title: "Profile", icon: <FaUser />, path: "/profile" },
-  { title: "Settings", icon: <FaCog />, path: "/settings" },
-];
 
 function Sidebar() {
   const navigate = useNavigate();
   const { logout, user } = useAuth();
   const { collapsed, setCollapsed } = useSidebar();
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
+
+  // Menu items now use translation keys
+  const menuItems = [
+    { titleKey: "nav.dashboard",    icon: <FaHome />,        path: "/dashboard"       },
+    { titleKey: "nav.aiChecker",    icon: <FaRobot />,       path: "/symptom-checker" },
+    { titleKey: "nav.medicine",     icon: <FaPills />,       path: "/medicine"        },
+    { titleKey: "nav.reports",      icon: <FaChartLine />,   path: "/reports"         },
+    { titleKey: "nav.hospitals",    icon: <FaHospital />,    path: "/hospitals"       },
+    { titleKey: "nav.appointments", icon: <FaCalendarAlt />, path: "/appointments"    },
+  ];
+
+  const bottomItems = [
+    { titleKey: "nav.profile",  icon: <FaUser />, path: "/profile"  },
+    { titleKey: "nav.settings", icon: <FaCog />,  path: "/settings" },
+  ];
 
   const handleLogout = () => {
     logout();
-    toast.success("Logged out successfully");
+    toast.success(t("navbar.signOut"));
     navigate("/login");
   };
 
-  const s  = useUserThemeStyles();
-  const w  = collapsed ? 80 : 280;
+  const s = useUserThemeStyles();
+  const w = collapsed ? 80 : 280;
 
   return (
     <motion.aside
@@ -54,8 +59,11 @@ function Sidebar() {
       style={{
         background: s.sidebar,
         backdropFilter: "blur(20px)",
-        borderRight: `1px solid ${s.sidebarBorder}`,
+        borderRight: isRTL ? "none" : `1px solid ${s.sidebarBorder}`,
+        borderLeft:  isRTL ? `1px solid ${s.sidebarBorder}` : "none",
         boxShadow: s.isDark ? "4px 0 24px rgba(0,0,0,0.4)" : "4px 0 20px rgba(0,0,0,0.06)",
+        right: isRTL ? 0 : "auto",
+        left:  isRTL ? "auto" : 0,
       }}
     >
       {/* Logo Area */}
@@ -94,7 +102,7 @@ function Sidebar() {
                     Assist
                   </span>
                 </h2>
-                <p className="text-xs" style={{ color: s.muted }}>AI Healthcare</p>
+                <p className="text-xs" style={{ color: s.muted }}>{t("nav.aiHealthcare")}</p>
               </div>
             </motion.div>
           )}
@@ -121,7 +129,7 @@ function Sidebar() {
           }}
         >
           <motion.div animate={{ rotate: collapsed ? 180 : 0 }} transition={{ duration: 0.3 }}>
-            <FaChevronLeft className="text-xs" />
+            <FaChevronLeft className="text-xs" style={{ transform: isRTL ? "scaleX(-1)" : "none" }} />
           </motion.div>
         </button>
       </div>
@@ -131,14 +139,14 @@ function Sidebar() {
         {!collapsed && (
           <p className="text-xs font-bold uppercase tracking-widest px-3 mb-3 select-none"
             style={{ color: s.muted }}>
-            Main Menu
+            {t("nav.mainMenu")}
           </p>
         )}
         {menuItems.map((item) => (
           <NavLink
-            key={item.title}
+            key={item.titleKey}
             to={item.path}
-            title={item.title}
+            title={t(item.titleKey)}
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-200 group relative ${
                 isActive ? "active-nav" : ""
@@ -182,7 +190,7 @@ function Sidebar() {
                       transition={{ duration: 0.2 }}
                       className="font-medium text-sm whitespace-nowrap"
                     >
-                      {item.title}
+                      {t(item.titleKey)}
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -195,14 +203,14 @@ function Sidebar() {
           {!collapsed && (
             <p className="text-xs font-bold uppercase tracking-widest px-3 mb-3 select-none"
               style={{ color: s.muted }}>
-              Account
+              {t("nav.account")}
             </p>
           )}
           {bottomItems.map((item) => (
             <NavLink
-              key={item.title}
+              key={item.titleKey}
               to={item.path}
-              title={item.title}
+              title={t(item.titleKey)}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-200 group ${
                   isActive ? "" : "text-slate-300 hover:text-white hover:bg-white/5"
@@ -229,7 +237,7 @@ function Sidebar() {
                     transition={{ duration: 0.2 }}
                     className="font-medium text-sm"
                   >
-                    {item.title}
+                    {t(item.titleKey)}
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -279,7 +287,7 @@ function Sidebar() {
 
         <button
           onClick={handleLogout}
-          title="Logout"
+          title={t("nav.logout")}
           className="w-full flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-200 hover:bg-red-500/10"
           style={{ color: s.subtext }}
         >
@@ -293,7 +301,7 @@ function Sidebar() {
                 transition={{ duration: 0.2 }}
                 className="font-medium text-sm"
               >
-                Logout
+                {t("nav.logout")}
               </motion.span>
             )}
           </AnimatePresence>

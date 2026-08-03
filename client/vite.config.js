@@ -7,4 +7,19 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+
+  /* ── Dev server proxy ─────────────────────────────────────────
+     Forwards /api/* requests to the Express backend.
+     This eliminates CORS issues in development entirely.
+  ──────────────────────────────────────────────────────────── */
+  server: {
+    port: 5173,
+    proxy: {
+      "/api": {
+        target:       "http://localhost:5000",
+        changeOrigin: true,
+        secure:       false,
+      },
+    },
+  },
 });

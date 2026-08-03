@@ -22,6 +22,8 @@ import { HiSparkles } from "react-icons/hi2";
 import { useAuth } from "../../context/AuthContext";
 import { useSidebar } from "../../context/SidebarContext";
 import { useUserTheme, useUserThemeStyles } from "../../context/UserThemeContext";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "../../context/LanguageContext";
 import toast from "react-hot-toast";
 
 /* ─────────────────────────────────────────────────────────────
@@ -78,6 +80,8 @@ function DashboardNavbar() {
   const { isDark, toggleTheme } = useUserTheme();
   const s = useUserThemeStyles();
   const navigate          = useNavigate();
+  const { t }             = useTranslation();
+  const { isRTL }         = useLanguage();
   const sidebarWidth      = collapsed ? 80 : 280;
 
   const [showNotif,     setShowNotif]    = useState(false);
@@ -92,11 +96,11 @@ function DashboardNavbar() {
 
   /* ── Greeting ── */
   const now     = new Date();
-  const dateStr = now.toLocaleDateString("en-US", {
+  const dateStr = now.toLocaleDateString(undefined, {
     weekday: "long", year: "numeric", month: "long", day: "numeric",
   });
   const hour     = now.getHours();
-  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  const greeting = hour < 12 ? t("navbar.goodMorning") : hour < 17 ? t("navbar.goodAfternoon") : t("navbar.goodEvening");
 
   const unreadCount = notifications.filter((n) => n.unread).length;
 
@@ -143,7 +147,7 @@ function DashboardNavbar() {
   const handleLogout = () => {
     setShowDropdown(false);
     logout();
-    toast.success("Logged out successfully");
+    toast.success(t("navbar.signOut"));
     navigate("/login");
   };
 
@@ -170,7 +174,8 @@ function DashboardNavbar() {
     <header
       className="fixed top-0 right-0 z-30 flex items-center justify-between px-6 md:px-8 gap-4 transition-all duration-300"
       style={{
-        left: sidebarWidth,
+        left:  isRTL ? 0           : sidebarWidth,
+        right: isRTL ? sidebarWidth : 0,
         height: 72,
         background: s.navbar,
         backdropFilter: "blur(20px)",
@@ -199,7 +204,7 @@ function DashboardNavbar() {
         <input
           id="global-search"
           type="text"
-          placeholder="Search features, reports, medicines..."
+          placeholder={t("navbar.searchPlaceholder")}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           onFocus={() => { setSearchFocused(true); setShowNotif(false); setShowDropdown(false); }}
@@ -407,7 +412,7 @@ function DashboardNavbar() {
                   className="flex items-center justify-between px-5 py-4"
                   style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}
                 >
-                  <h3 className="text-white font-bold text-sm">Notifications</h3>
+                  <h3 className="text-white font-bold text-sm">{t("navbar.notifications")}</h3>
                   {unreadCount > 0 ? (
                     <span
                       className="text-xs font-semibold px-2 py-0.5 rounded-full"
@@ -458,7 +463,7 @@ function DashboardNavbar() {
                       )
                     }
                   >
-                    {unreadCount > 0 ? "Mark all as read" : "No unread notifications"}
+                    {unreadCount > 0 ? t("navbar.markAllRead") : t("navbar.noNotifications")}
                   </button>
                 </div>
               </motion.div>
@@ -556,7 +561,7 @@ function DashboardNavbar() {
                       >
                         {item.icon}
                       </span>
-                      {item.label}
+                      {item.path === "/profile" ? t("navbar.myProfile") : item.path === "/settings" ? t("nav.settings") : t("nav.dashboard")}
                     </Link>
                   ))}
                 </div>
@@ -585,7 +590,7 @@ function DashboardNavbar() {
                     >
                       <FaSignOutAlt />
                     </span>
-                    Logout
+                    {t("nav.logout")}
                   </button>
                 </div>
               </motion.div>

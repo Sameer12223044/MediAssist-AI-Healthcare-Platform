@@ -12,6 +12,7 @@ const userSchema = new mongoose.Schema(
       required: true,
       unique: true,
       lowercase: true,
+      trim: true,
     },
     password: {
       type: String,
@@ -21,6 +22,16 @@ const userSchema = new mongoose.Schema(
     gender: {
       type: String,
       enum: ["Male", "Female", "Other"],
+    },
+
+    /* ── Account Status ─────────────────────────────────────────── */
+    emailVerified: {
+      type: Boolean,
+      default: true,   // All accounts are immediately active — no OTP required
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
     },
   },
   {

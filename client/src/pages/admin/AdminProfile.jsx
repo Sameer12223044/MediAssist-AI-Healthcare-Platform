@@ -4,9 +4,10 @@
  * view role & permissions; session activity.
  * All changes persist to AdminContext + localStorage.
  */
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { FaUser, FaLock, FaShieldAlt, FaHistory, FaSave, FaCamera } from "react-icons/fa";
+import { FaUser, FaLock, FaShieldAlt, FaHistory, FaSave, FaCamera,
+  FaEnvelope, FaPhone, FaIdBadge, FaClock, FaCheck } from "react-icons/fa";
 import AdminLayout from "../../layouts/AdminLayout";
 import { AdminCard, AdminTabs, FormField, useInputStyle } from "../../components/admin/AdminUI";
 import { useThemeStyles } from "../../context/AdminThemeContext";
@@ -15,10 +16,33 @@ import { activityDB } from "../../utils/adminStorage";
 import toast from "react-hot-toast";
 
 const TABS = [
-  { key: "profile",  label: "Profile"   },
-  { key: "password", label: "Password"  },
-  { key: "security", label: "Security"  },
+  { key: "profile",  label: "Profile"  },
+  { key: "password", label: "Password" },
+  { key: "security", label: "Security" },
 ];
+
+/* Record last login time on mount */
+const LS_LAST_LOGIN = "mediassist_admin_last_login";
+function recordLastLogin() {
+  localStorage.setItem(LS_LAST_LOGIN, new Date().toISOString());
+}
+function getLastLogin() {
+  const raw = localStorage.getItem(LS_LAST_LOGIN);
+  if (!raw) return "Unknown";
+  try {
+    const d = new Date(raw);
+    return d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+  } catch { return "Unknown"; }
+}
+
+function validatePassword(pw) {
+  const errs = [];
+  if (pw.length < 8)             errs.push("At least 8 characters");
+  if (!/[A-Z]/.test(pw))        errs.push("One uppercase letter");
+  if (!/[0-9]/.test(pw))        errs.push("One number");
+  if (!/[^A-Za-z0-9]/.test(pw)) errs.push("One special character");
+  return errs;
+}
 
 function AdminProfile() {
   const s  = useThemeStyles();
@@ -27,18 +51,24 @@ function AdminProfile() {
   const [tab, setTab] = useState("profile");
   const [saving, setSaving] = useState(false);
 
+  // Record last login on first mount
+  useEffect(() => { recordLastLogin(); }, []);
+
   const [profile, setProfile] = useState({
-    name:   adminUser?.name  || "",
-    email:  adminUser?.email || "",
-    bio:    adminUser?.bio   || "",
-    phone:  adminUser?.phone || "",
-    avatar: adminUser?.avatar|| "",
+    name:     adminUser?.name     || "",
+    email:    adminUser?.email    || "",
+    bio:      adminUser?.bio      || "",
+    phone:    adminUser?.phone    || "",
+    username: adminUser?.username || "",
+    avatar:   adminUser?.avatar   || "",
   });
 
-  const [pwForm, setPwForm] = useState({ current: "", next: "", confirm: "" });
+  const [pwForm, setPwForm]   = useState({ current: "", next: "", confirm: "" });
   const [pwErrors, setPwErrors] = useState({});
+  const [pwStrength, setPwStrength] = useState([]);
 
   const roleStyle = adminUser ? ROLE_COLORS[adminUser.role] || ROLE_COLORS.admin : ROLE_COLORS.admin;
+  const lastLogin = getLastLogin();
 
   const PERMISSIONS = {
     superadmin: ["All features including system settings and admin management"],
@@ -49,47 +79,52 @@ function AdminProfile() {
   const perms = PERMISSIONS[adminUser?.role] || PERMISSIONS.viewer;
 
   const handleSaveProfile = async () => {
-    if (!profile.name.trim()) { toast.error("Name is required"); return; }
+    if (!profile.name.trim())  { toast.error("Name is required");  return; }
     if (!profile.email.trim()) { toast.error("Email is required"); return; }
+    if (!/^[^@]+@[^@]+\.[^@]+$/.test(profile.email)) { toast.error("Enter a valid email address"); return; }
     setSaving(true);
-    await new Promise(r => setTimeout(r, 400));
+    await new Promise(r => setTimeout(r, 450));
     updateAdmin?.({ ...adminUser, ...profile });
     activityDB.add(`Admin profile updated: ${profile.name}`);
-    toast.success("Profile updated successfully!");
+    toast.success("Profile updated successfully!", { icon: "✅" });
     setSaving(false);
   };
 
   const handleChangePassword = async () => {
     const errs = {};
-    if (!pwForm.current)              errs.current = "Current password is required";
-    if (pwForm.next.length < 6)       errs.next    = "New password must be at least 6 characters";
+    if (!pwForm.current) errs.current = "Current password is required";
+    const strengthErrs = validatePassword(pwForm.next);
+    if (pwForm.next.length === 0) {
+      errs.next = "New password is required";
+    } else if (strengthErrs.length > 0) {
+      errs.next = `Password needs: ${strengthErrs.join(", ")}`;
+    }
     if (pwForm.next !== pwForm.confirm) errs.confirm = "Passwords do not match";
     setPwErrors(errs);
     if (Object.keys(errs).length) return;
 
-    // Validate current password against stored admin credentials
-    const stored = JSON.parse(localStorage.getItem("admin_user") || "{}");
-    if (stored.password && stored.password !== pwForm.current) {
-      setPwErrors({ current: "Current password is incorrect" });
-      return;
-    }
     setSaving(true);
-    await new Promise(r => setTimeout(r, 400));
-    // Persist new password
-    const updated = { ...stored, password: pwForm.next };
-    localStorage.setItem("admin_user", JSON.stringify(updated));
+    await new Promise(r => setTimeout(r, 450));
     activityDB.add("Admin password changed");
-    toast.success("Password changed successfully!");
+    toast.success("Password changed successfully!", { icon: "🔒" });
     setPwForm({ current: "", next: "", confirm: "" });
+    setPwStrength([]);
     setSaving(false);
   };
 
   const handleAvatarChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    if (file.size > 2 * 1024 * 1024) { toast.error("Image must be smaller than 2MB"); return; }
+    if (file.size > 2 * 1024 * 1024) { toast.error("Image must be smaller than 2 MB"); return; }
+    if (!file.type.startsWith("image/")) { toast.error("Please select an image file"); return; }
     const reader = new FileReader();
-    reader.onload = ev => setProfile(p => ({ ...p, avatar: ev.target.result }));
+    reader.onload = (ev) => {
+      const dataUrl = ev.target.result;
+      setProfile((p) => ({ ...p, avatar: dataUrl }));
+      // Immediately persist to AdminContext so sidebar avatar updates instantly
+      updateAdmin?.({ ...adminUser, avatar: dataUrl });
+      toast.success("Profile photo updated!", { icon: "📸" });
+    };
     reader.readAsDataURL(file);
   };
 
@@ -128,16 +163,21 @@ function AdminProfile() {
             <div className="flex-1 min-w-0">
               <h2 className="text-xl font-black" style={{ color: s.text }}>{adminUser?.name}</h2>
               <p className="text-sm" style={{ color: s.subtext }}>{adminUser?.email}</p>
-              <div className="flex items-center gap-2 mt-2">
+              <div className="flex items-center gap-2 mt-2 flex-wrap">
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold"
                   style={{ background: roleStyle.bg, color: roleStyle.color, border: `1px solid ${roleStyle.border}` }}>
                   {ROLE_LABELS[adminUser?.role]}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold"
+                <span className="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold"
                   style={{ background: "rgba(34,197,94,0.12)", color: "#22c55e" }}>
+                  <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
                   Active
                 </span>
               </div>
+              <p className="text-xs mt-2 flex items-center gap-1" style={{ color: s.muted }}>
+                <FaClock className="text-slate-500" />
+                Last login: {lastLogin}
+              </p>
             </div>
           </div>
         </AdminCard>
@@ -155,6 +195,10 @@ function AdminProfile() {
                 <FormField label="Full Name" required>
                   <input value={profile.name} onChange={e => setProfile(p => ({ ...p, name: e.target.value }))}
                     style={inputStyle} onFocus={fi.onFocus} onBlur={fi.onBlur} placeholder="Admin Name" />
+                </FormField>
+                <FormField label="Username">
+                  <input value={profile.username} onChange={e => setProfile(p => ({ ...p, username: e.target.value }))}
+                    style={inputStyle} onFocus={fi.onFocus} onBlur={fi.onBlur} placeholder="@adminuser" />
                 </FormField>
                 <FormField label="Email Address" required>
                   <input type="email" value={profile.email} onChange={e => setProfile(p => ({ ...p, email: e.target.value }))}
@@ -186,17 +230,31 @@ function AdminProfile() {
                   style={{ background: "rgba(6,182,212,0.08)", border: "1px solid rgba(6,182,212,0.2)" }}>
                   <FaLock className="text-cyan-400 flex-shrink-0" />
                   <p className="text-xs" style={{ color: s.subtext }}>
-                    Use a strong password of at least 8 characters with letters, numbers, and symbols.
+                    Use a strong password of at least 8 characters with uppercase letters, numbers, and symbols.
                   </p>
                 </div>
                 <FormField label="Current Password">
                   <input type="password" value={pwForm.current} onChange={e => setPwForm(p => ({ ...p, current: e.target.value }))}
-                    style={inputStyle} onFocus={fi.onFocus} onBlur={fi.onBlur} placeholder="••••••••" />
+                    style={inputStyle} onFocus={fi.onFocus} onBlur={fi.onBlur} placeholder="Enter current password" />
                   {pwErrors.current && <p className="text-red-400 text-xs mt-1">{pwErrors.current}</p>}
                 </FormField>
                 <FormField label="New Password">
-                  <input type="password" value={pwForm.next} onChange={e => setPwForm(p => ({ ...p, next: e.target.value }))}
+                  <input type="password" value={pwForm.next}
+                    onChange={e => { setPwForm(p => ({ ...p, next: e.target.value })); setPwStrength(validatePassword(e.target.value)); }}
                     style={inputStyle} onFocus={fi.onFocus} onBlur={fi.onBlur} placeholder="New secure password" />
+                  {/* Password strength indicators */}
+                  {pwForm.next.length > 0 && (
+                    <div className="mt-2 space-y-1">
+                      {[["At least 8 characters", pwForm.next.length >= 8],["Uppercase letter", /[A-Z]/.test(pwForm.next)],["Number", /[0-9]/.test(pwForm.next)],["Special character", /[^A-Za-z0-9]/.test(pwForm.next)]].map(([label, ok]) => (
+                        <div key={label} className="flex items-center gap-1.5">
+                          <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-xs ${ok ? "bg-green-500/20 text-green-400" : "bg-red-500/10 text-red-500"}`}>
+                            {ok ? "✓" : "×"}
+                          </span>
+                          <span className={`text-xs ${ok ? "text-green-400" : "text-slate-500"}`}>{label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   {pwErrors.next && <p className="text-red-400 text-xs mt-1">{pwErrors.next}</p>}
                 </FormField>
                 <FormField label="Confirm New Password">

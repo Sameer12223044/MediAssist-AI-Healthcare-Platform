@@ -2,6 +2,7 @@ import { Sidebar, Navbar } from "../components/dashboard";
 import DashboardFooter from "../components/dashboard/DashboardFooter";
 import { useSidebar } from "../context/SidebarContext";
 import { useUserTheme, useUserThemeStyles } from "../context/UserThemeContext";
+import { useLanguage } from "../context/LanguageContext";
 import { useEffect } from "react";
 
 /**
@@ -15,6 +16,7 @@ function DashboardLayout({ children }) {
   const { collapsed } = useSidebar();
   const { theme } = useUserTheme();
   const s = useUserThemeStyles();
+  const { isRTL } = useLanguage();
   const sidebarWidth = collapsed ? 80 : 280;
 
   // Keep <html> in sync (also done in context, but re-assert on layout mount)
@@ -59,7 +61,11 @@ function DashboardLayout({ children }) {
       {/* Main Content — responds to sidebar collapse */}
       <div
         className="relative flex flex-col min-h-screen transition-all duration-300"
-        style={{ marginLeft: sidebarWidth, zIndex: 10 }}
+        style={{
+          marginLeft:  isRTL ? 0          : sidebarWidth,
+          marginRight: isRTL ? sidebarWidth : 0,
+          zIndex: 10,
+        }}
       >
         <Navbar />
 

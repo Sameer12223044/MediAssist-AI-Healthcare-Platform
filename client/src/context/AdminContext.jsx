@@ -9,13 +9,17 @@ export const ROLES = {
 };
 
 export const ROLE_LABELS = {
-  admin:  "Admin",
-  editor: "Editor",
+  superadmin: "Super Admin",
+  admin:      "Admin",
+  editor:     "Editor",
+  viewer:     "Viewer",
 };
 
 export const ROLE_COLORS = {
-  admin:  { bg: "rgba(6,182,212,0.12)",  color: "#06b6d4", border: "rgba(6,182,212,0.25)" },
-  editor: { bg: "rgba(34,197,94,0.12)",  color: "#22c55e", border: "rgba(34,197,94,0.25)" },
+  superadmin: { bg: "rgba(239,68,68,0.12)",  color: "#ef4444", border: "rgba(239,68,68,0.25)" },
+  admin:      { bg: "rgba(6,182,212,0.12)",   color: "#06b6d4", border: "rgba(6,182,212,0.25)" },
+  editor:     { bg: "rgba(34,197,94,0.12)",   color: "#22c55e", border: "rgba(34,197,94,0.25)" },
+  viewer:     { bg: "rgba(148,163,184,0.12)", color: "#94a3b8", border: "rgba(148,163,184,0.25)" },
 };
 
 /* Role permissions */
@@ -99,22 +103,42 @@ export function AdminProvider({ children }) {
     return true;
   }, []);
 
-  /* Logout */
+  /* Logout — clears ALL auth storage */
   const adminLogout = useCallback(() => {
     if (adminUser) {
       activityLog(`${adminUser.name} logged out`);
     }
     try {
-      localStorage.removeItem(LS_TOKEN);
-      localStorage.removeItem(LS_USER);
+      // Clear all admin-related keys
+      [
+        LS_TOKEN,
+        LS_USER,
+        "admin_user",
+        "mediassist_admin_profile",
+      ].forEach((k) => localStorage.removeItem(k));
+      // Clear session storage
+      sessionStorage.clear();
+      // Clear any JS-accessible cookies
+      document.cookie.split(";").forEach((c) => {
+        const key = c.split("=")[0].trim();
+        if (key) {
+          document.cookie = `${key}=;expires=${new Date(0).toUTCString()};path=/`;
+        }
+      });
     } catch { /**/ }
     setAdminToken(null);
     setAdminUser(null);
   }, [adminUser]);
 
-  /* Update admin user profile fields */
+  /* Update admin user profile fields — persists all extended fields */
   const updateAdmin = useCallback((updatedUser) => {
-    const next = { ...adminUser, ...updatedUser };
+    const next = {
+      ...adminUser,
+      ...updatedUser,
+      // Ensure core auth fields are never accidentally wiped
+      email: updatedUser.email || adminUser?.email,
+      role:  updatedUser.role  || adminUser?.role,
+    };
     try {
       localStorage.setItem(LS_USER, JSON.stringify(next));
     } catch { /**/ }

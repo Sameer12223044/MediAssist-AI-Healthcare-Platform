@@ -749,3 +749,81 @@ tr:hover td { background: var(--bg-hover); color: var(--text-secondary); }
   padding-top: 48px;
   padding-bottom: 48px;
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   RTL SUPPORT — Arabic and other right-to-left languages
+   Applied automatically when LanguageContext sets dir="rtl" on <html>
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Flip sidebar: RTL sidebar is on the right */
+[dir="rtl"] .fixed.left-0 {
+  left: auto !important;
+  right: 0 !important;
+}
+
+/* Main content margin flips */
+[dir="rtl"] .dashboard-main {
+  margin-left: 0 !important;
+  margin-right: var(--sidebar-width, 280px) !important;
+}
+
+/* Text alignment */
+[dir="rtl"] body {
+  text-align: right;
+}
+
+/* Flex row direction for nav items */
+[dir="rtl"] .flex-row {
+  flex-direction: row-reverse;
+}
+
+/* Notification badge position */
+[dir="rtl"] .-top-1.-right-1 {
+  right: auto !important;
+  left: -4px !important;
+}
+
+/* Sidebar nav active indicator: flip left to right */
+[dir="rtl"] .absolute.left-0.top-1\/2 {
+  left: auto !important;
+  right: 0 !important;
+  border-radius: 9999px 0 0 9999px;
+}
+
+/* Search input padding flip */
+[dir="rtl"] input[type="text"],
+[dir="rtl"] input[type="search"],
+[dir="rtl"] input[type="password"],
+[dir="rtl"] textarea {
+  text-align: right;
+  direction: rtl;
+}
+
+/* Card and panel text alignment */
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4,
+[dir="rtl"] p, [dir="rtl"] label, [dir="rtl"] span {
+  text-align: right;
+}
+
+/* Fix centered elements — don't flip centered text */
+[dir="rtl"] .text-center,
+[dir="rtl"] .text-center * {
+  text-align: center !important;
+}
+
+/* Dropdown menus open from left in RTL */
+[dir="rtl"] .absolute.right-0 {
+  right: auto !important;
+  left: 0 !important;
+}
+
+/* Toast messages RTL */
+[dir="rtl"] .react-hot-toast {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Arabic font stack — use system Arabic fonts */
+[dir="rtl"] body {
+  font-family: "Segoe UI", "Tahoma", "Arabic Transparent", "Arial", system-ui, sans-serif;
+}
